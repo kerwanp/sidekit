@@ -1,10 +1,14 @@
 import { loadSidekitJSON } from "@sidekit/config";
 import { ID } from "@sidekit/utils/id";
 import { loadRule } from "../rules/load_rule.js";
+import { Doc } from "../docs/types.js";
+import { Rule } from "../rules/types.js";
+import { loadDoc } from "../docs/load_doc.js";
 
 export type Sidekit = {
   id: string;
-  rules: any;
+  rules: Rule[];
+  docs: Doc[];
   dependencies: Sidekit[];
 };
 
@@ -20,6 +24,10 @@ export async function loadSidekit(id: ID): Promise<Sidekit> {
     config.rules.map(async (ruleId) => loadRule(new ID(ruleId, id, "link"))),
   );
 
+  const docs = await Promise.all(
+    config.docs.map(async (docId) => loadDoc(new ID(docId, id, "link"))),
+  );
+
   const dependencies = await Promise.all(
     config.dependencies.map(async (depId) =>
       loadSidekit(new ID(depId, id, "registry")),
@@ -29,6 +37,7 @@ export async function loadSidekit(id: ID): Promise<Sidekit> {
   const sidekit: Sidekit = {
     id: id.id,
     rules,
+    docs,
     dependencies,
   };
 

@@ -6,5 +6,21 @@
   "description": "Rules and documentation for the Adonis framework",
   "presets": {},
   "rules": ["rules/test.md"],
+  "docs": [
+    "docs/api.md",
+    "docs/auth.md",
+    "docs/commands.md",
+    "docs/controllers.md",
+    "docs/deployment.md",
+    "docs/env.md",
+    "docs/errors.md",
+    "docs/middleware.md",
+    "docs/models.md",
+    "docs/performance.md",
+    "docs/security.md",
+    "docs/structure.md",
+    "docs/testing.md",
+    "docs/validation.md"
+  ],
   "dependencies": []
 }

@@ -3,7 +3,7 @@ import { defineCommand } from "citty";
 import color from "picocolors";
 import { steps } from "../steps.js";
 import { join } from "pathe";
-import { loadSidekitJSON } from "@sidekit/config";
+import { loadSidekitJSON, writeSidekitJSON } from "@sidekit/config";
 
 export default defineCommand({
   meta: {
@@ -24,15 +24,17 @@ export default defineCommand({
   async run({ args }) {
     intro(color.bgBlackBright(` sidekit add `));
 
-    const config = await loadSidekitJSON(join(args.cwd, "sidekit.json"));
+    const path = join(args.cwd, "sidekit.json");
+
+    const config = await loadSidekitJSON(path);
 
     const name = args.name ?? (await steps.selectKit());
 
-    const kit = await steps.resolveKit(name, args.cwd);
+    await steps.resolveKit(name, args.cwd);
 
-    console.log(kit);
+    config.dependencies.push(name);
 
-    config.dependencies.push("");
+    await writeSidekitJSON(path, config);
 
     // config.rules.push(...rules.map((rule) => `${name}:${rule.id}`));
     // config.presets.push(...presets.map((preset) => `${name}:${preset}`));

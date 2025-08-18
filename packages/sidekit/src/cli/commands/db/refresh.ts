@@ -3,6 +3,8 @@ import { GlobalArgs } from "../../args.js";
 import { steps } from "../../steps.js";
 import { intro } from "@clack/prompts";
 import { colors } from "../../colors.js";
+import { loadSidekit } from "@sidekit/core";
+import { ID } from "@sidekit/utils/id";
 
 export default defineCommand({
   meta: {
@@ -15,9 +17,10 @@ export default defineCommand({
   async run({ args }) {
     intro(colors.bgPrimary(` sidekit db refresh `));
 
-    // const config = await loadSidekitConfig({ cwd: args.cwd });
+    const kit = await loadSidekit(new ID(".", args.cwd, "link"));
 
     steps.database.clear(args.cwd);
-    // await steps.database.index(args.cwd, config);
+
+    await steps.database.index(kit);
   },
 });

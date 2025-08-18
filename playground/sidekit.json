@@ -1,5 +1,5 @@
 {
   "agents": ["opencode", "claude"],
   "rules": [".sidekit/rules/introduction.md"],
-  "dependencies": []
+  "dependencies": ["adonisjs"]
 }

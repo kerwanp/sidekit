@@ -23,6 +23,7 @@ const AgentSchema = z.enum([
 export const SidekitJsonSchema = z.object({
   agents: z.array(AgentSchema).default([]).describe("List of agents"),
   rules: z.array(z.string()).default([]),
+  docs: z.array(z.string()).default([]),
   dependencies: z
     .array(z.string())
     .default([])

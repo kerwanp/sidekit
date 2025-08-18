@@ -1,6 +1,6 @@
 import { multiselect, select, spinner } from "@clack/prompts";
 import { SidekitConfig, SidekitPreset, SidekitRule } from "@sidekit/core/types";
-import { AGENTS, loadSidekit } from "@sidekit/core";
+import { AGENTS, loadSidekit, Sidekit } from "@sidekit/core";
 import { resolveRegistry } from "@sidekit/core/registry";
 import { loadDatabase } from "@sidekit/search";
 import { join } from "pathe";
@@ -119,21 +119,14 @@ export const steps = {
 
       db.clear();
     },
-    async index(cwd: string, config: SidekitConfig) {
+    async index(kit: Sidekit) {
       const s = spinner();
 
       s.start("Indexing documents");
 
-      const rules = await loadRules({
-        path: cwd,
-        rules: [],
-        presets: [],
-        docs: config.docs,
-      });
+      // const docs = rules.filter((rule) => rule.type === "documentation");
 
-      const docs = rules.filter((rule) => rule.type === "documentation");
-
-      s.stop(picocolors.green(`${docs.length} documents indexed ✔`));
+      // s.stop(picocolors.green(`${docs.length} documents indexed ✔`));
     },
   },
 };
