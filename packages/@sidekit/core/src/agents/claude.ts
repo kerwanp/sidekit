@@ -5,7 +5,8 @@ import { groupRules } from "../rules/group_rules.js";
 import { writeFile } from "../utils/file.js";
 
 export default defineAgent({
-  name: "Claude",
+  id: "claude",
+  name: "Claude Code",
   async generateRules({ cwd, rules }) {
     const output = [];
     const path = join(cwd, `CLAUDE.md`);

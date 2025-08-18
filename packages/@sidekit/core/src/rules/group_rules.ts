@@ -1,8 +1,8 @@
-import { SidekitRule } from "../types.js";
+import { Rule } from "./types.js";
 
-export function groupRules(rules: SidekitRule[]) {
-  const global: SidekitRule[] = [];
-  const groups: Record<string, SidekitRule[]> = {};
+export function groupRules(rules: Rule[]) {
+  const global: Rule[] = [];
+  const groups: Record<string, Rule[]> = {};
 
   for (const rule of rules) {
     if (!rule.parent) {

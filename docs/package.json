@@ -10,7 +10,10 @@
     "gen:registry": "tsx scripts/registry.mts"
   },
   "dependencies": {
+    "@radix-ui/react-separator": "^1.1.7",
+    "@sidekit/core": "workspace:*",
     "fumadocs-core": "15.6.10",
+    "fumadocs-docgen": "^2.1.0",
     "fumadocs-mdx": "11.7.5",
     "fumadocs-ui": "15.6.10",
     "lucide-react": "^0.539.0",
@@ -19,19 +22,15 @@
     "prettier": "^3.6.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "sanitize-html": "^2.17.0",
-    "sidekit": "workspace:*",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.11",
-    "@types/he": "^1",
     "@types/mdx": "^2.0.13",
     "@types/node": "24.2.1",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
-    "@types/sanitize-html": "^2.16.0",
     "eslint": "^8",
     "eslint-config-next": "15.4.6",
     "postcss": "^8.5.6",

@@ -46,7 +46,7 @@ export function createMCPServer({ database }: ServerOptions) {
     "search_documentation",
     {
       title: "Search documentation",
-      description: "Search libraries and packages documentation",
+      description: "Search for documentation and examples",
       inputSchema: {
         query: z.string(),
       },

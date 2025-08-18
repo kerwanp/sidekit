@@ -19,7 +19,10 @@ export async function initKit({ path, name, description }: InitKitOptions) {
     config: {
       name,
       description,
+      folders: [],
+      packages: [],
       rules: [],
+      docs: [],
       presets: {},
     },
   });

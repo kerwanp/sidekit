@@ -1,9 +1,9 @@
 import { MCPConfig } from "../mcp/types.js";
-import { SidekitRule } from "../types.js";
+import { Rule } from "../rules/types.js";
 
 export type GenerateRulesOptions = {
   cwd: string;
-  rules: SidekitRule[];
+  rules: Rule[];
 };
 
 export type ConfigureMCPsOptions = {
@@ -12,6 +12,7 @@ export type ConfigureMCPsOptions = {
 };
 
 export type AgentOptions = {
+  id: string;
   name: string;
   generateRules(options: GenerateRulesOptions): Promise<void>;
   configureMCPs(options: ConfigureMCPsOptions): Promise<void>;

@@ -1,46 +1,35 @@
-import { join } from "pathe";
-import { resolveKit } from "../kit/resolve/resolve_kit.js";
-import { readFile } from "../utils/file.js";
-import { normalizeRuleId } from "./normalize_rule_id.js";
-import { parseRule } from "./parse_rule.js";
-import { RuleNotFoundException } from "../exceptions/rule_not_found_exception.js";
-import { FileException } from "../exceptions/file_exception.js";
+import { ID } from "@sidekit/utils/id";
+import { loadMarkdown } from "@sidekit/utils/markdown";
+import { RuleMetadataSchema } from "./schema.js";
+import { Rule } from "./types.js";
 
 export type LoadRuleOptions = {
   path: string;
   id: string;
 };
 
-export async function loadRule({ id, path }: LoadRuleOptions) {
-  const normalized = normalizeRuleId(id);
+const cache = new Map<string, Rule>();
 
-  if (normalized.source === "remote") {
-    const kit = await resolveKit(normalized.kitId);
+/**
+ * Loads a rule from an id.
+ *
+ * @param id - the rule id.
+ * @param path - the base path to resolve files, defaults to current working dir.
+ */
+export async function loadRule(id: ID): Promise<Rule> {
+  const exist = cache.get(id.href);
+  if (exist) return exist;
 
-    const output = kit.rules?.find(
-      (rule) => rule.id === normalized.ruleId && rule.type === "rule",
-    );
+  const markdown = await loadMarkdown(id, RuleMetadataSchema);
+  const rule: Rule = {
+    id: id.id,
+    name: markdown.attributes.name,
+    description: markdown.attributes.description,
+    parent: markdown.attributes.parent,
+    content: markdown.content,
+  };
 
-    if (!output) {
-      throw new RuleNotFoundException(
-        id,
-        `${normalized.kitId} kit does not provide this rule`,
-      );
-    }
+  cache.set(id.href, rule);
 
-    return output;
-  }
-
-  if (normalized.source === "local") {
-    try {
-      const content = await readFile(join(path, ".sidekit", normalized.path));
-      return parseRule(normalized.path, content);
-    } catch (e) {
-      if (e instanceof FileException) {
-        throw new RuleNotFoundException(id, e.message);
-      }
-    }
-  }
-
-  throw new RuleNotFoundException(id, `cannot resolve rule from any source`);
+  return rule;
 }

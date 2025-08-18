@@ -54,6 +54,7 @@
     "@sidekit/core": "workspace:*",
     "@sidekit/mcp": "workspace:*",
     "@sidekit/search": "workspace:*",
+    "@sidekit/utils": "workspace:*",
     "citty": "^0.1.6",
     "effect": "^3.17.7",
     "front-matter": "^4.0.2",

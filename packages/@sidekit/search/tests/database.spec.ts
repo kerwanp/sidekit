@@ -5,18 +5,26 @@ import { Entry } from "../src/types.js";
 const fixtures: Entry[] = [
   {
     id: "next/0",
+    name: "Next 0",
+    description: "Random description",
     content: "NextJS is cool but I hate cjs",
   },
   {
     id: "vite/0",
+    name: "Vite 0",
+    description: "Random description",
     content: "Vite is insane, love it",
   },
   {
     id: "adonisjs/0",
+    name: "AdonisJS 0",
+    description: "Random description",
     content: "With adonis you can do anything",
   },
   {
     id: "adonisjs/1",
+    name: "AdonisJS 1",
+    description: "Random description",
     content: "AdonisJS is a great framework",
   },
 ];
@@ -44,7 +52,7 @@ test.group("database.insert", () => {
     expect(entry?.content).toEqual(fixture.content);
 
     await db.insert({
-      id: fixture.id,
+      ...fixture,
       content: "WE DONT TALK ABOUT IT",
     });
 

@@ -1185,6 +1185,113 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@oxc-transform/binding-android-arm64@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-android-arm64@npm:0.75.1"
+  conditions: os=android & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-darwin-arm64@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-darwin-arm64@npm:0.75.1"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-darwin-x64@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-darwin-x64@npm:0.75.1"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-freebsd-x64@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-freebsd-x64@npm:0.75.1"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-arm-gnueabihf@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-arm-gnueabihf@npm:0.75.1"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-arm-musleabihf@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-arm-musleabihf@npm:0.75.1"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-arm64-gnu@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-arm64-gnu@npm:0.75.1"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-arm64-musl@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-arm64-musl@npm:0.75.1"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-riscv64-gnu@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-riscv64-gnu@npm:0.75.1"
+  conditions: os=linux & cpu=riscv64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-s390x-gnu@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-s390x-gnu@npm:0.75.1"
+  conditions: os=linux & cpu=s390x & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-x64-gnu@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-x64-gnu@npm:0.75.1"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-linux-x64-musl@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-linux-x64-musl@npm:0.75.1"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-wasm32-wasi@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-wasm32-wasi@npm:0.75.1"
+  dependencies:
+    "@napi-rs/wasm-runtime": "npm:^0.2.11"
+  conditions: cpu=wasm32
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-win32-arm64-msvc@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-win32-arm64-msvc@npm:0.75.1"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@oxc-transform/binding-win32-x64-msvc@npm:0.75.1":
+  version: 0.75.1
+  resolution: "@oxc-transform/binding-win32-x64-msvc@npm:0.75.1"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@paralleldrive/cuid2@npm:^2.2.2":
   version: 2.2.2
   resolution: "@paralleldrive/cuid2@npm:2.2.2"
@@ -1795,6 +1902,25 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@radix-ui/react-separator@npm:^1.1.7":
+  version: 1.1.7
+  resolution: "@radix-ui/react-separator@npm:1.1.7"
+  dependencies:
+    "@radix-ui/react-primitive": "npm:2.1.3"
+  peerDependencies:
+    "@types/react": "*"
+    "@types/react-dom": "*"
+    react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/32c0eb4fe018397efbe580542e6e33fdc09b76b96395b2bb4c55da7b6d49224b18f46143bdaf9eb6cb01e166c459fb77508a81d20a591a9034949acee5d171d9
+  languageName: node
+  linkType: hard
+
 "@radix-ui/react-slot@npm:1.2.3, @radix-ui/react-slot@npm:^1.2.3":
   version: 1.2.3
   resolution: "@radix-ui/react-slot@npm:1.2.3"
@@ -2090,6 +2216,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@sidekit/config@workspace:*, @sidekit/config@workspace:packages/@sidekit/config":
+  version: 0.0.0-use.local
+  resolution: "@sidekit/config@workspace:packages/@sidekit/config"
+  dependencies:
+    "@adonisjs/eslint-config": "npm:^2.1.2"
+    "@adonisjs/tsconfig": "npm:^1.4.1"
+    "@japa/assert": "npm:^4.1.1"
+    "@japa/expect": "npm:^3.0.6"
+    "@japa/expect-type": "npm:^2.0.3"
+    "@japa/file-system": "npm:^2.3.2"
+    "@japa/runner": "npm:^4.4.0"
+    "@sidekit/utils": "workspace:*"
+    "@swc/core": "npm:^1.13.3"
+    "@types/node": "npm:^24.2.1"
+    c8: "npm:^10.1.3"
+    confbox: "npm:^0.2.2"
+    eslint: "npm:^9.33.0"
+    pathe: "npm:^2.0.3"
+    pkg-types: "npm:^2.2.0"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.9.2"
+    zod: "npm:^4.0.17"
+  bin:
+    config: ./build/bin/sidekit.js
+  languageName: unknown
+  linkType: soft
+
 "@sidekit/core@workspace:*, @sidekit/core@workspace:packages/@sidekit/core":
   version: 0.0.0-use.local
   resolution: "@sidekit/core@workspace:packages/@sidekit/core"
@@ -2102,7 +2255,9 @@ __metadata:
     "@japa/expect-type": "npm:^2.0.3"
     "@japa/file-system": "npm:^2.3.2"
     "@japa/runner": "npm:^4.4.0"
+    "@sidekit/config": "workspace:*"
     "@sidekit/search": "workspace:*"
+    "@sidekit/utils": "workspace:*"
     "@swc/core": "npm:^1.13.3"
     "@types/node": "npm:^24.2.1"
     c8: "npm:^10.1.3"
@@ -2178,6 +2333,33 @@ __metadata:
     typescript: "npm:^5.9.2"
   bin:
     search: ./build/bin/sidekit.js
+  languageName: unknown
+  linkType: soft
+
+"@sidekit/utils@workspace:*, @sidekit/utils@workspace:packages/@sidekit/utils":
+  version: 0.0.0-use.local
+  resolution: "@sidekit/utils@workspace:packages/@sidekit/utils"
+  dependencies:
+    "@adonisjs/eslint-config": "npm:^2.1.2"
+    "@adonisjs/tsconfig": "npm:^1.4.1"
+    "@japa/assert": "npm:^4.1.1"
+    "@japa/expect": "npm:^3.0.6"
+    "@japa/expect-type": "npm:^2.0.3"
+    "@japa/file-system": "npm:^2.3.2"
+    "@japa/runner": "npm:^4.4.0"
+    "@swc/core": "npm:^1.13.3"
+    "@types/node": "npm:^24.2.1"
+    c8: "npm:^10.1.3"
+    confbox: "npm:^0.2.2"
+    eslint: "npm:^9.33.0"
+    front-matter: "npm:^4.0.2"
+    pathe: "npm:^2.0.3"
+    prettier: "npm:^3.6.2"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.9.2"
+    zod: "npm:^4.0.17"
+  bin:
+    utils: ./build/bin/sidekit.js
   languageName: unknown
   linkType: soft
 
@@ -2642,13 +2824,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/he@npm:^1":
-  version: 1.2.3
-  resolution: "@types/he@npm:1.2.3"
-  checksum: 10c0/562e4ec00e31e3d464e79e6da4b8a5c21999d38ceca6a8facaa96e89c2d646f410bb58bb81f48a7472aeb4655ce40d27b7d77e5a4fa5a2d9caa0f3037caab5b7
-  languageName: node
-  linkType: hard
-
 "@types/istanbul-lib-coverage@npm:*, @types/istanbul-lib-coverage@npm:^2.0.1, @types/istanbul-lib-coverage@npm:^2.0.6":
   version: 2.0.6
   resolution: "@types/istanbul-lib-coverage@npm:2.0.6"
@@ -2758,15 +2933,6 @@ __metadata:
   dependencies:
     csstype: "npm:^3.0.2"
   checksum: 10c0/fb583deacd0a815e2775dc1b9f764532d8cacb748ddd2c2914805a46c257ce6c237b4078f44009692074db212ab61a390301c6470f07f5aa5bfdeb78a2acfda1
-  languageName: node
-  linkType: hard
-
-"@types/sanitize-html@npm:^2.16.0":
-  version: 2.16.0
-  resolution: "@types/sanitize-html@npm:2.16.0"
-  dependencies:
-    htmlparser2: "npm:^8.0.0"
-  checksum: 10c0/1d5ff68e07815d86a6832fba9b86f21af1824fd1080b765485688dc2777e03c22c6058ae12ba67ac3ee1aa1731f99626ed465e914ed6982bfe7c6c7144b79d45
   languageName: node
   linkType: hard
 
@@ -3952,6 +4118,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"confbox@npm:^0.2.2":
+  version: 0.2.2
+  resolution: "confbox@npm:0.2.2"
+  checksum: 10c0/7c246588d533d31e8cdf66cb4701dff6de60f9be77ab54c0d0338e7988750ac56863cc0aca1b3f2046f45ff223a765d3e5d4977a7674485afcd37b6edf3fd129
+  languageName: node
+  linkType: hard
+
 "consola@npm:^3.2.3":
   version: 3.4.2
   resolution: "consola@npm:3.4.2"
@@ -4163,13 +4336,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"deepmerge@npm:^4.2.2":
-  version: 4.3.1
-  resolution: "deepmerge@npm:4.3.1"
-  checksum: 10c0/e53481aaf1aa2c4082b5342be6b6d8ad9dfe387bc92ce197a66dea08bd4265904a087e75e464f14d1347cf2ac8afe1e4c16b266e0561cc5df29382d3c5f80044
-  languageName: node
-  linkType: hard
-
 "define-data-property@npm:^1.0.1, define-data-property@npm:^1.1.4":
   version: 1.1.4
   resolution: "define-data-property@npm:1.1.4"
@@ -4240,16 +4406,17 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "docs@workspace:docs"
   dependencies:
+    "@radix-ui/react-separator": "npm:^1.1.7"
+    "@sidekit/core": "workspace:*"
     "@tailwindcss/postcss": "npm:^4.1.11"
-    "@types/he": "npm:^1"
     "@types/mdx": "npm:^2.0.13"
     "@types/node": "npm:24.2.1"
     "@types/react": "npm:^19.1.9"
     "@types/react-dom": "npm:^19.1.7"
-    "@types/sanitize-html": "npm:^2.16.0"
     eslint: "npm:^8"
     eslint-config-next: "npm:15.4.6"
     fumadocs-core: "npm:15.6.10"
+    fumadocs-docgen: "npm:^2.1.0"
     fumadocs-mdx: "npm:11.7.5"
     fumadocs-ui: "npm:15.6.10"
     lucide-react: "npm:^0.539.0"
@@ -4259,8 +4426,6 @@ __metadata:
     prettier: "npm:^3.6.2"
     react: "npm:^19.1.1"
     react-dom: "npm:^19.1.1"
-    sanitize-html: "npm:^2.17.0"
-    sidekit: "workspace:*"
     tailwindcss: "npm:^4.1.11"
     ts-node: "npm:^10.9.2"
     tsx: "npm:^4.20.4"
@@ -4283,44 +4448,6 @@ __metadata:
   dependencies:
     esutils: "npm:^2.0.2"
   checksum: 10c0/c96bdccabe9d62ab6fea9399fdff04a66e6563c1d6fb3a3a063e8d53c3bb136ba63e84250bbf63d00086a769ad53aef92d2bd483f03f837fc97b71cbee6b2520
-  languageName: node
-  linkType: hard
-
-"dom-serializer@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "dom-serializer@npm:2.0.0"
-  dependencies:
-    domelementtype: "npm:^2.3.0"
-    domhandler: "npm:^5.0.2"
-    entities: "npm:^4.2.0"
-  checksum: 10c0/d5ae2b7110ca3746b3643d3ef60ef823f5f078667baf530cec096433f1627ec4b6fa8c072f09d079d7cda915fd2c7bc1b7b935681e9b09e591e1e15f4040b8e2
-  languageName: node
-  linkType: hard
-
-"domelementtype@npm:^2.3.0":
-  version: 2.3.0
-  resolution: "domelementtype@npm:2.3.0"
-  checksum: 10c0/686f5a9ef0fff078c1412c05db73a0dce096190036f33e400a07e2a4518e9f56b1e324f5c576a0a747ef0e75b5d985c040b0d51945ce780c0dd3c625a18cd8c9
-  languageName: node
-  linkType: hard
-
-"domhandler@npm:^5.0.2, domhandler@npm:^5.0.3":
-  version: 5.0.3
-  resolution: "domhandler@npm:5.0.3"
-  dependencies:
-    domelementtype: "npm:^2.3.0"
-  checksum: 10c0/bba1e5932b3e196ad6862286d76adc89a0dbf0c773e5ced1eb01f9af930c50093a084eff14b8de5ea60b895c56a04d5de8bbc4930c5543d029091916770b2d2a
-  languageName: node
-  linkType: hard
-
-"domutils@npm:^3.0.1":
-  version: 3.2.2
-  resolution: "domutils@npm:3.2.2"
-  dependencies:
-    dom-serializer: "npm:^2.0.0"
-    domelementtype: "npm:^2.3.0"
-    domhandler: "npm:^5.0.3"
-  checksum: 10c0/47938f473b987ea71cd59e59626eb8666d3aa8feba5266e45527f3b636c7883cca7e582d901531961f742c519d7514636b7973353b648762b2e3bedbf235fada
   languageName: node
   linkType: hard
 
@@ -4426,13 +4553,6 @@ __metadata:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.2.0"
   checksum: 10c0/d413c23c2d494e4c1c9c9ac7d60b812083dc6d446699ed495e69c920988af0a3c66bf3f8d0e7a45cb1686c2d4c1df9f4e7352d973f5b56fe63d8d711dd0ccc54
-  languageName: node
-  linkType: hard
-
-"entities@npm:^4.2.0, entities@npm:^4.4.0":
-  version: 4.5.0
-  resolution: "entities@npm:4.5.0"
-  checksum: 10c0/5b039739f7621f5d1ad996715e53d964035f75ad3b9a4d38c6b3804bb226e282ffeae2443624d8fdd9c47d8e926ae9ac009c54671243f0c3294c26af7cc85250
   languageName: node
   linkType: hard
 
@@ -5375,6 +5495,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"exsolve@npm:^1.0.7":
+  version: 1.0.7
+  resolution: "exsolve@npm:1.0.7"
+  checksum: 10c0/4479369d0bd84bb7e0b4f5d9bc18d26a89b6dbbbccd73f9d383d14892ef78ddbe159e01781055342f83dc00ebe90044036daf17ddf55cc21e2cac6609aa15631
+  languageName: node
+  linkType: hard
+
 "extend@npm:^3.0.0":
   version: 3.0.2
   resolution: "extend@npm:3.0.2"
@@ -5746,6 +5873,20 @@ __metadata:
     react-router:
       optional: true
   checksum: 10c0/7f029bb9542d92da8ddc0bd8c1b2369c8e899e466377f77b08e86d9cb4dcf364627c0b2ace0953d8ce02a1dcc1b8eb234d84d26e92e6615da24a4b2c805cc528
+  languageName: node
+  linkType: hard
+
+"fumadocs-docgen@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "fumadocs-docgen@npm:2.1.0"
+  dependencies:
+    estree-util-to-js: "npm:^2.0.0"
+    estree-util-value-to-estree: "npm:^3.4.0"
+    npm-to-yarn: "npm:^3.0.1"
+    oxc-transform: "npm:^0.75.0"
+    unist-util-visit: "npm:^5.0.0"
+    zod: "npm:^3.25.67"
+  checksum: 10c0/110837cca657af0b4814a302ab1557fc9594ef92ed9e78bdc83bf9754c1b9a48f0d785a8612386ad8970645bf690dacdf2cb727b8b5b8989e2c0602be25b1494
   languageName: node
   linkType: hard
 
@@ -6217,18 +6358,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"htmlparser2@npm:^8.0.0":
-  version: 8.0.2
-  resolution: "htmlparser2@npm:8.0.2"
-  dependencies:
-    domelementtype: "npm:^2.3.0"
-    domhandler: "npm:^5.0.3"
-    domutils: "npm:^3.0.1"
-    entities: "npm:^4.4.0"
-  checksum: 10c0/609cca85886d0bf2c9a5db8c6926a89f3764596877492e2caa7a25a789af4065bc6ee2cdc81807fe6b1d03a87bf8a373b5a754528a4cc05146b713c20575aab4
-  languageName: node
-  linkType: hard
-
 "http-cache-semantics@npm:^4.1.1":
   version: 4.2.0
   resolution: "http-cache-semantics@npm:4.2.0"
@@ -6617,13 +6746,6 @@ __metadata:
   version: 4.1.0
   resolution: "is-plain-obj@npm:4.1.0"
   checksum: 10c0/32130d651d71d9564dc88ba7e6fda0e91a1010a3694648e9f4f47bb6080438140696d3e3e15c741411d712e47ac9edc1a8a9de1fe76f3487b0d90be06ac9975e
-  languageName: node
-  linkType: hard
-
-"is-plain-object@npm:^5.0.0":
-  version: 5.0.0
-  resolution: "is-plain-object@npm:5.0.0"
-  checksum: 10c0/893e42bad832aae3511c71fd61c0bf61aa3a6d853061c62a307261842727d0d25f761ce9379f7ba7226d6179db2a3157efa918e7fe26360f3bf0842d9f28942c
   languageName: node
   linkType: hard
 
@@ -8527,6 +8649,60 @@ __metadata:
   languageName: node
   linkType: hard
 
+"oxc-transform@npm:^0.75.0":
+  version: 0.75.1
+  resolution: "oxc-transform@npm:0.75.1"
+  dependencies:
+    "@oxc-transform/binding-android-arm64": "npm:0.75.1"
+    "@oxc-transform/binding-darwin-arm64": "npm:0.75.1"
+    "@oxc-transform/binding-darwin-x64": "npm:0.75.1"
+    "@oxc-transform/binding-freebsd-x64": "npm:0.75.1"
+    "@oxc-transform/binding-linux-arm-gnueabihf": "npm:0.75.1"
+    "@oxc-transform/binding-linux-arm-musleabihf": "npm:0.75.1"
+    "@oxc-transform/binding-linux-arm64-gnu": "npm:0.75.1"
+    "@oxc-transform/binding-linux-arm64-musl": "npm:0.75.1"
+    "@oxc-transform/binding-linux-riscv64-gnu": "npm:0.75.1"
+    "@oxc-transform/binding-linux-s390x-gnu": "npm:0.75.1"
+    "@oxc-transform/binding-linux-x64-gnu": "npm:0.75.1"
+    "@oxc-transform/binding-linux-x64-musl": "npm:0.75.1"
+    "@oxc-transform/binding-wasm32-wasi": "npm:0.75.1"
+    "@oxc-transform/binding-win32-arm64-msvc": "npm:0.75.1"
+    "@oxc-transform/binding-win32-x64-msvc": "npm:0.75.1"
+  dependenciesMeta:
+    "@oxc-transform/binding-android-arm64":
+      optional: true
+    "@oxc-transform/binding-darwin-arm64":
+      optional: true
+    "@oxc-transform/binding-darwin-x64":
+      optional: true
+    "@oxc-transform/binding-freebsd-x64":
+      optional: true
+    "@oxc-transform/binding-linux-arm-gnueabihf":
+      optional: true
+    "@oxc-transform/binding-linux-arm-musleabihf":
+      optional: true
+    "@oxc-transform/binding-linux-arm64-gnu":
+      optional: true
+    "@oxc-transform/binding-linux-arm64-musl":
+      optional: true
+    "@oxc-transform/binding-linux-riscv64-gnu":
+      optional: true
+    "@oxc-transform/binding-linux-s390x-gnu":
+      optional: true
+    "@oxc-transform/binding-linux-x64-gnu":
+      optional: true
+    "@oxc-transform/binding-linux-x64-musl":
+      optional: true
+    "@oxc-transform/binding-wasm32-wasi":
+      optional: true
+    "@oxc-transform/binding-win32-arm64-msvc":
+      optional: true
+    "@oxc-transform/binding-win32-x64-msvc":
+      optional: true
+  checksum: 10c0/c30dfbfc12b3948ca9cc8779c8cbed15d9786cfc84e5c2b768a683a4b3fa96c175badae26b0bb3a3f8ae1a579cd526ba25ce16f213bcdeabfe9bd3930e60e89e
+  languageName: node
+  linkType: hard
+
 "p-limit@npm:^3.0.2":
   version: 3.1.0
   resolution: "p-limit@npm:3.1.0"
@@ -8587,13 +8763,6 @@ __metadata:
   version: 4.0.0
   resolution: "parse-ms@npm:4.0.0"
   checksum: 10c0/a7900f4f1ebac24cbf5e9708c16fb2fd482517fad353aecd7aefb8c2ba2f85ce017913ccb8925d231770404780df46244ea6fec598b3bde6490882358b4d2d16
-  languageName: node
-  linkType: hard
-
-"parse-srcset@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "parse-srcset@npm:1.0.2"
-  checksum: 10c0/2f268e3d110d4c53d06ed2a8e8ee61a7da0cee13bf150819a6da066a8ca9b8d15b5600d6e6cae8be940e2edc50ee7c1e1052934d6ec858324065ecef848f0497
   languageName: node
   linkType: hard
 
@@ -8718,6 +8887,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"pkg-types@npm:^2.2.0":
+  version: 2.2.0
+  resolution: "pkg-types@npm:2.2.0"
+  dependencies:
+    confbox: "npm:^0.2.2"
+    exsolve: "npm:^1.0.7"
+    pathe: "npm:^2.0.3"
+  checksum: 10c0/df14eada1aeaaf73f72d3ec08d360bbfb44f2dfec5612358e0ce30f306a395a51fc7bfa96a2ca6ba005e9f56ddb1d2ee5b4cdd2e7b87ff075e5bf52e6fbc1cd6
+  languageName: node
+  linkType: hard
+
 "platform@npm:^1.3.6":
   version: 1.3.6
   resolution: "platform@npm:1.3.6"
@@ -8769,7 +8949,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.3.11, postcss@npm:^8.4.41, postcss@npm:^8.5.6":
+"postcss@npm:^8.4.41, postcss@npm:^8.5.6":
   version: 8.5.6
   resolution: "postcss@npm:8.5.6"
   dependencies:
@@ -9483,20 +9663,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sanitize-html@npm:^2.17.0":
-  version: 2.17.0
-  resolution: "sanitize-html@npm:2.17.0"
-  dependencies:
-    deepmerge: "npm:^4.2.2"
-    escape-string-regexp: "npm:^4.0.0"
-    htmlparser2: "npm:^8.0.0"
-    is-plain-object: "npm:^5.0.0"
-    parse-srcset: "npm:^1.0.2"
-    postcss: "npm:^8.3.11"
-  checksum: 10c0/361f71f70a12f0e7d26c73cae31c926a2a5cf0757bab16faf663b07f723823780fa2642a688eff93ad2d2346baaefc31961b1f22e791f5a4b043778e20c180f4
-  languageName: node
-  linkType: hard
-
 "scheduler@npm:^0.26.0":
   version: 0.26.0
   resolution: "scheduler@npm:0.26.0"
@@ -9816,6 +9982,7 @@ __metadata:
     "@sidekit/core": "workspace:*"
     "@sidekit/mcp": "workspace:*"
     "@sidekit/search": "workspace:*"
+    "@sidekit/utils": "workspace:*"
     "@swc/core": "npm:^1.13.3"
     "@types/node": "npm:^24.2.1"
     c8: "npm:^10.1.3"
@@ -11339,7 +11506,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:3, zod@npm:^3.23.8":
+"zod@npm:3, zod@npm:^3.23.8, zod@npm:^3.25.67":
   version: 3.25.76
   resolution: "zod@npm:3.25.76"
   checksum: 10c0/5718ec35e3c40b600316c5b4c5e4976f7fee68151bc8f8d90ec18a469be9571f072e1bbaace10f1e85cf8892ea12d90821b200e980ab46916a6166a4260a983c

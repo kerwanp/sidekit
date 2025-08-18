@@ -1,36 +1,20 @@
-import { log, multiselect, select, spinner } from "@clack/prompts";
+import { multiselect, select, spinner } from "@clack/prompts";
 import { SidekitConfig, SidekitPreset, SidekitRule } from "@sidekit/core/types";
-import { resolveKit } from "@sidekit/core/kit";
-import { loadRules } from "@sidekit/core/rules";
-import { generate } from "@sidekit/core";
+import { AGENTS, loadSidekit } from "@sidekit/core";
 import { resolveRegistry } from "@sidekit/core/registry";
-import colors from "picocolors";
 import { loadDatabase } from "@sidekit/search";
 import { join } from "pathe";
 import picocolors from "picocolors";
+import { ID } from "@sidekit/utils/id";
 
 export const steps = {
   async selectAgents() {
     const agents = await multiselect({
       message: "What coding agents do you use?",
-      options: [
-        {
-          label: "Opencode",
-          value: "opencode",
-        },
-        {
-          label: "Claude code",
-          value: "claude",
-        },
-        {
-          label: "Cursor",
-          value: "cursor",
-        },
-        {
-          label: "Copilot",
-          value: "copilot",
-        },
-      ],
+      options: AGENTS.map((agent) => ({
+        label: agent.name,
+        value: agent.id,
+      })),
     });
 
     if (typeof agents === "symbol") process.exit();
@@ -52,11 +36,11 @@ export const steps = {
 
     return selected;
   },
-  async resolveKit(id: string) {
+  async resolveKit(id: string, cwd: string) {
     const s = spinner();
     s.start(`Fetching ${id} kit`);
 
-    const kit = await resolveKit(id);
+    const kit = await loadSidekit(new ID(id, cwd, "registry"));
 
     s.stop(`Fetched ${id} kit ✔`);
 
@@ -93,23 +77,33 @@ export const steps = {
     return selected;
   },
   async generate(cwd: string, config: SidekitConfig) {
-    const rules = await loadRules({
-      path: cwd,
-      rules: config.rules,
-      presets: config.presets,
-      docs: config.docs,
-    });
-
-    await generate({ cwd, agents: config.agents, rules, mcps: config.mcps });
-
-    log.step(colors.green(`Generated ${rules.length} rules ✔`));
-    log.step(
-      colors.green(
-        `Configured ${Object.values(config.mcps).length} MCP servers ✔`,
-      ),
-    );
-
-    return rules;
+    return 8;
+    // const loaded = await loadRules({
+    //   path: cwd,
+    //   rules: config.rules,
+    //   presets: config.presets,
+    //   docs: config.docs,
+    // });
+    //
+    // const rules = loaded.filter((rule) => rule.type === "rule");
+    //
+    // await generate({
+    //   cwd,
+    //   agents: config.agents,
+    //   rules: rules,
+    //   mcps: config.mcps,
+    // });
+    //
+    // log.step(colors.green(`Generated ${rules.length} rules ✔`));
+    // log.step(
+    //   colors.green(
+    //     `Configured ${Object.values(config.mcps).length} MCP servers ✔`,
+    //   ),
+    // );
+    //
+    // await this.database.index(cwd, config);
+    //
+    // return rules;
   },
   database: {
     clear(cwd: string) {

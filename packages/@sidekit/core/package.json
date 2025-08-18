@@ -24,7 +24,7 @@
     "dev": "tsc --watch"
   },
   "exports": {
-    ".": "./build/src/index.js",
+    ".": "./build/modules/index.js",
     "./kit": "./build/src/kit/index.js",
     "./registry": "./build/src/registry/index.js",
     "./rules": "./build/src/rules/index.js",
@@ -52,7 +52,9 @@
   "packageManager": "yarn@4.9.2",
   "dependencies": {
     "@clack/prompts": "^0.11.0",
+    "@sidekit/config": "workspace:*",
     "@sidekit/search": "workspace:*",
+    "@sidekit/utils": "workspace:*",
     "chalk": "^5.5.0",
     "citty": "^0.1.6",
     "effect": "^3.17.7",

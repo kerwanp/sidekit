@@ -1,10 +1,10 @@
 import { join } from "node:path";
-import { SidekitKit } from "../types.js";
 import { updateConfig } from "../utils/config.js";
+import { KitConfig } from "./types.js";
 
 export type UpdateKitOptions = {
   path: string;
-  config: SidekitKit;
+  config: KitConfig;
 };
 
 /**

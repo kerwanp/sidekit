@@ -1,8 +1,8 @@
 import { defineCommand } from "citty";
 import { intro, outro } from "@clack/prompts";
-import { loadSidekitConfig } from "@sidekit/core";
-import { steps } from "../steps.js";
 import { colors } from "../colors.js";
+import { loadSidekit } from "@sidekit/core";
+import { ID } from "@sidekit/utils/id";
 
 export default defineCommand({
   meta: {
@@ -19,9 +19,9 @@ export default defineCommand({
   async run({ args }) {
     intro(colors.bgPrimary(` sidekit generate `));
 
-    const config = await loadSidekitConfig({ cwd: args.cwd });
+    const kit = await loadSidekit(new ID("link:./", args.cwd));
 
-    await steps.generate(args.cwd, config);
+    console.log(kit);
 
     outro(`done`);
   },
