@@ -1,16 +1,8 @@
 import { loadSidekitJSON } from "@sidekit/config";
 import { ID } from "@sidekit/utils/id";
 import { loadRule } from "../rules/load_rule.js";
-import { Doc } from "../docs/types.js";
-import { Rule } from "../rules/types.js";
 import { loadDoc } from "../docs/load_doc.js";
-
-export type Sidekit = {
-  id: string;
-  rules: Rule[];
-  docs: Doc[];
-  dependencies: Sidekit[];
-};
+import { Sidekit } from "../types.js";
 
 const cache = new Map<string, Sidekit>();
 
@@ -35,9 +27,13 @@ export async function loadSidekit(id: ID): Promise<Sidekit> {
   );
 
   const sidekit: Sidekit = {
+    agents: config.agents,
     id: id.id,
+    name: config.name,
+    description: config.description,
     rules,
     docs,
+    mcps: config.mcps,
     dependencies,
   };
 

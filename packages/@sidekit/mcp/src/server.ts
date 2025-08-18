@@ -46,7 +46,7 @@ export function createMCPServer({ database }: ServerOptions) {
     "search_documentation",
     {
       title: "Search documentation",
-      description: "Search for documentation and examples",
+      description: "Search for documentation and examples.",
       inputSchema: {
         query: z.string(),
       },
@@ -58,7 +58,8 @@ export function createMCPServer({ database }: ServerOptions) {
         content: result.map((item) => ({
           type: "resource_link",
           uri: `sidekit://documentation/${item.id}`,
-          name: item.id,
+          name: item.name,
+          title: item.description,
           mimeType: "text/markdown",
         })),
       };

@@ -2,7 +2,7 @@
 parent: honojs
 name: WebSockets
 description: WebSocket handling and real-time features
-type: rule
+type: documentation
 ---
 
 ## WebSockets

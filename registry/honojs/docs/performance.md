@@ -2,7 +2,7 @@
 parent: honojs
 name: Performance
 description: Optimization, caching, and compression
-type: rule
+type: documentation
 ---
 
 ## Performance

@@ -16,8 +16,9 @@ export async function loadDoc(id: ID): Promise<Doc> {
   if (exist) return exist;
 
   const markdown = await loadMarkdown(id, DocMetadataSchema);
+
   const rule: Doc = {
-    id: id.id,
+    id: id.pathname,
     name: markdown.attributes.name,
     description: markdown.attributes.description,
     content: markdown.content,

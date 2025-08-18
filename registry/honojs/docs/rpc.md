@@ -2,7 +2,7 @@
 parent: honojs
 name: RPC
 description: Type-safe client-server communication
-type: rule
+type: documentation
 ---
 
 ## RPC (Remote Procedure Call)

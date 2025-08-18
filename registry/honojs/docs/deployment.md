@@ -2,7 +2,7 @@
 parent: honojs
 name: Deployment
 description: Multi-runtime deployment strategies
-type: rule
+type: documentation
 ---
 
 ## Deployment

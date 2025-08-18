@@ -12,7 +12,7 @@ export default defineCommand({
     ...GlobalArgs,
   },
   run({ args }) {
-    const path = join(args.cwd, ".sidekit", "sidekit.db");
+    const path = join(args.cwd, ".sidekit", "database");
     const server = createMCPServer({ database: path });
 
     server.start();

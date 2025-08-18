@@ -2,7 +2,7 @@
 parent: honojs
 name: Routing
 description: Routing patterns and best practices
-type: rule
+type: documentation
 ---
 
 ## Routing

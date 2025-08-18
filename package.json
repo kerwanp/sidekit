@@ -24,6 +24,6 @@
     "packages/@sidekit/*",
     "playground",
     "docs",
-    "example"
+    "scripts"
   ]
 }

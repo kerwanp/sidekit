@@ -2,7 +2,7 @@
 parent: honojs
 name: Security
 description: Security middleware and best practices
-type: rule
+type: documentation
 ---
 
 ## Security

@@ -1,13 +1,57 @@
-import { multiselect, select, spinner } from "@clack/prompts";
-import { SidekitConfig, SidekitPreset, SidekitRule } from "@sidekit/core/types";
-import { AGENTS, loadSidekit, Sidekit } from "@sidekit/core";
+import { log, multiselect, select, spinner } from "@clack/prompts";
+import { SidekitPreset, SidekitRule } from "@sidekit/core/types";
+import {
+  AGENTS,
+  flattenSidekit,
+  generate,
+  loadSidekit,
+  Sidekit,
+} from "@sidekit/core";
 import { resolveRegistry } from "@sidekit/core/registry";
 import { loadDatabase } from "@sidekit/search";
 import { join } from "pathe";
-import picocolors from "picocolors";
 import { ID } from "@sidekit/utils/id";
+import { FileException } from "@sidekit/utils/exceptions";
+import { loadSidekitJSON } from "@sidekit/config";
+import { colors } from "./colors.js";
 
 export const steps = {
+  async loadSidekit(cwd: string) {
+    const s = spinner();
+
+    s.start("Loading dependencies");
+
+    try {
+      const kit = await loadSidekit(new ID(".", cwd, "link"));
+
+      s.stop(`${kit.dependencies.length} dependency loaded`);
+
+      return kit;
+    } catch (e) {
+      if (e instanceof FileException) {
+        // TODO: Better error
+        log.error("Sidekit is not initialized");
+        process.exit(1);
+      }
+
+      throw e;
+    }
+  },
+  async loadSidekitJSON(cwd: string) {
+    const path = join(cwd, "sidekit.json");
+    try {
+      const config = await loadSidekitJSON(path);
+      return config;
+    } catch (e) {
+      if (e instanceof FileException) {
+        // TODO: Better error
+        log.error("Sidekit is not initialized");
+        process.exit(1);
+      }
+
+      throw e;
+    }
+  },
   async selectAgents() {
     const agents = await multiselect({
       message: "What coding agents do you use?",
@@ -38,11 +82,11 @@ export const steps = {
   },
   async resolveKit(id: string, cwd: string) {
     const s = spinner();
-    s.start(`Fetching ${id} kit`);
+    s.start(`Fetching clerk kit`);
 
     const kit = await loadSidekit(new ID(id, cwd, "registry"));
 
-    s.stop(`Fetched ${id} kit ✔`);
+    s.stop(`Fetched clerk kit ✔`);
 
     return kit;
   },
@@ -76,34 +120,22 @@ export const steps = {
 
     return selected;
   },
-  async generate(cwd: string, config: SidekitConfig) {
-    return 8;
-    // const loaded = await loadRules({
-    //   path: cwd,
-    //   rules: config.rules,
-    //   presets: config.presets,
-    //   docs: config.docs,
-    // });
-    //
-    // const rules = loaded.filter((rule) => rule.type === "rule");
-    //
-    // await generate({
-    //   cwd,
-    //   agents: config.agents,
-    //   rules: rules,
-    //   mcps: config.mcps,
-    // });
-    //
-    // log.step(colors.green(`Generated ${rules.length} rules ✔`));
-    // log.step(
-    //   colors.green(
-    //     `Configured ${Object.values(config.mcps).length} MCP servers ✔`,
-    //   ),
-    // );
-    //
-    // await this.database.index(cwd, config);
-    //
-    // return rules;
+  async generate(cwd: string, kit: Sidekit) {
+    const { rules } = flattenSidekit(kit);
+
+    await generate({
+      cwd,
+      agents: kit.agents,
+      rules: rules,
+      mcps: {},
+    });
+
+    const agents = kit.agents.join(", ");
+
+    log.step(colors.green(`Generated ${rules.length} rules ✔`));
+    log.step(colors.green(`Configured ${1} MCP servers ✔`));
+
+    await this.database.index(kit, cwd);
   },
   database: {
     clear(cwd: string) {
@@ -119,14 +151,27 @@ export const steps = {
 
       db.clear();
     },
-    async index(kit: Sidekit) {
+    async index(kit: Sidekit, cwd: string) {
       const s = spinner();
+
+      const { docs } = flattenSidekit(kit);
+
+      const db = loadDatabase({ filename: join(cwd, ".sidekit/database") });
 
       s.start("Indexing documents");
 
-      // const docs = rules.filter((rule) => rule.type === "documentation");
+      await Promise.all(
+        docs.map((doc) =>
+          db.insert({
+            id: doc.id.replaceAll("/", "-"),
+            name: doc.name,
+            description: doc.description ?? "",
+            content: doc.content,
+          }),
+        ),
+      );
 
-      // s.stop(picocolors.green(`${docs.length} documents indexed ✔`));
+      s.stop(colors.green(`${docs.length} documents indexed ✔`));
     },
   },
 };

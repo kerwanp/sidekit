@@ -2,7 +2,7 @@
 parent: honojs
 name: Middleware
 description: Middleware creation, ordering, and usage
-type: rule
+type: documentation
 ---
 
 ## Middleware

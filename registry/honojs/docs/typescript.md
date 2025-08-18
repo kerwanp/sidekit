@@ -2,7 +2,7 @@
 parent: honojs
 name: TypeScript
 description: TypeScript configuration and type safety
-type: rule
+type: documentation
 ---
 
 ## TypeScript

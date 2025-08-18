@@ -15,6 +15,8 @@ export async function initSidekit({ path, agents }: InitSidekit) {
   await writeSidekitJSON(join(path, "sidekit.json"), {
     agents,
     rules: [".sidekit/rules/introduction.md"],
+    docs: [],
+    mcps: {},
     dependencies: [],
   });
 

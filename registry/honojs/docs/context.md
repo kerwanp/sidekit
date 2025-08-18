@@ -2,7 +2,7 @@
 parent: honojs
 name: Context
 description: Context handling and custom variables
-type: rule
+type: documentation
 ---
 
 ## Context

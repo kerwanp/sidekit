@@ -2,7 +2,7 @@
 parent: honojs
 name: Authentication
 description: Authentication strategies and implementation
-type: rule
+type: documentation
 ---
 
 ## Authentication

@@ -2,7 +2,7 @@
 parent: honojs
 name: Project Structure
 description: Guidelines for organizing Hono.js applications
-type: rule
+type: documentation
 ---
 
 ## Project Structure

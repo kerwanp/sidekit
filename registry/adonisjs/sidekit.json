@@ -1,10 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/kerwanp/sidekit/refs/heads/main/schemas/kit.json",
   "packages": [],
-  "folders": ["docs", "rules", "examples"],
   "name": "AdonisJS",
   "description": "Rules and documentation for the Adonis framework",
-  "presets": {},
   "rules": ["rules/test.md"],
   "docs": [
     "docs/api.md",

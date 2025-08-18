@@ -2,7 +2,7 @@
 parent: honojs
 name: Database Integration
 description: Database connection and ORM patterns
-type: rule
+type: documentation
 ---
 
 ## Database Integration

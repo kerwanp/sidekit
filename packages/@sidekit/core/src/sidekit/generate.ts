@@ -37,7 +37,18 @@ export async function generate(options: GenerateOptions) {
       const agent = agents[name];
 
       await agent.generateRules({ cwd: options.cwd, rules: options.rules });
-      await agent.configureMCPs({ cwd: options.cwd, mcps: options.mcps });
+      await agent.configureMCPs({
+        cwd: options.cwd,
+        mcps: {
+          ...options.mcps,
+          sidekit: {
+            type: "stdio",
+            command: "yarn",
+            args: ["sidekit", "mcp"],
+            env: {},
+          },
+        },
+      });
     }),
   );
 }

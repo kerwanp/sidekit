@@ -1,0 +1,14 @@
+{
+  "name": "scripts",
+  "type": "module",
+  "scripts": {
+    "gen:schemas": "node --import=./tsnode.esm.js --enable-source-maps generate-schemas.ts"
+  },
+  "packageManager": "yarn@4.9.2",
+  "devDependencies": {
+    "@swc/core": "^1.13.3",
+    "@types/node": "^24.3.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

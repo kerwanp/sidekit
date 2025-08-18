@@ -2,7 +2,7 @@
 parent: honojs
 name: Testing
 description: Testing strategies and best practices
-type: rule
+type: documentation
 ---
 
 ## Testing

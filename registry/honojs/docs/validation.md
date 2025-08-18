@@ -2,7 +2,7 @@
 parent: honojs
 name: Validation
 description: Input validation with Zod and custom validators
-type: rule
+type: documentation
 ---
 
 ## Validation

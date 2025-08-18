@@ -2,7 +2,7 @@
 parent: honojs
 name: Error Handling
 description: Exception handling and error responses
-type: rule
+type: documentation
 ---
 
 ## Error Handling

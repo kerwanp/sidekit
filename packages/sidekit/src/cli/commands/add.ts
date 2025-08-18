@@ -1,9 +1,9 @@
 import { intro } from "@clack/prompts";
 import { defineCommand } from "citty";
-import color from "picocolors";
 import { steps } from "../steps.js";
 import { join } from "pathe";
-import { loadSidekitJSON, writeSidekitJSON } from "@sidekit/config";
+import { writeSidekitJSON } from "@sidekit/config";
+import { colors } from "../colors.js";
 
 export default defineCommand({
   meta: {
@@ -22,19 +22,23 @@ export default defineCommand({
     },
   },
   async run({ args }) {
-    intro(color.bgBlackBright(` sidekit add `));
+    intro(colors.bgPrimary(` sidekit add `));
 
     const path = join(args.cwd, "sidekit.json");
 
-    const config = await loadSidekitJSON(path);
+    const config = await steps.loadSidekitJSON(args.cwd);
 
-    const name = args.name ?? (await steps.selectKit());
+    const name = "adonisjs";
 
     await steps.resolveKit(name, args.cwd);
 
     config.dependencies.push(name);
 
     await writeSidekitJSON(path, config);
+
+    const kit = await steps.loadSidekit(args.cwd);
+
+    await steps.generate(args.cwd, kit);
 
     // config.rules.push(...rules.map((rule) => `${name}:${rule.id}`));
     // config.presets.push(...presets.map((preset) => `${name}:${preset}`));

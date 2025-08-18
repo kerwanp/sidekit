@@ -2265,7 +2265,6 @@ __metadata:
     citty: "npm:^0.1.6"
     effect: "npm:^3.17.7"
     eslint: "npm:^9.33.0"
-    example: "workspace:*"
     execa: "npm:^9.6.0"
     front-matter: "npm:^4.0.2"
     mlly: "npm:^1.7.4"
@@ -2902,7 +2901,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:>=13.7.0":
+"@types/node@npm:>=13.7.0, @types/node@npm:^24.3.0":
   version: 24.3.0
   resolution: "@types/node@npm:24.3.0"
   dependencies:
@@ -5389,12 +5388,6 @@ __metadata:
   checksum: 10c0/c48a73c38f300e33e9f11375d4ee969f25cbb0519608a12378a38068055ae8b55b6e0e8a49c3f91c784068434efe1d9f01eb49b6315b04b0da9157879ce2f67d
   languageName: node
   linkType: hard
-
-"example@workspace:*, example@workspace:example":
-  version: 0.0.0-use.local
-  resolution: "example@workspace:example"
-  languageName: unknown
-  linkType: soft
 
 "execa@npm:^9.6.0":
   version: 9.6.0
@@ -8909,7 +8902,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "playground@workspace:playground"
   dependencies:
-    example: "workspace:*"
     sidekit: "workspace:*"
   languageName: unknown
   linkType: soft
@@ -9670,6 +9662,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"scripts@workspace:scripts":
+  version: 0.0.0-use.local
+  resolution: "scripts@workspace:scripts"
+  dependencies:
+    "@swc/core": "npm:^1.13.3"
+    "@types/node": "npm:^24.3.0"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.9.2"
+  languageName: unknown
+  linkType: soft
+
 "scroll-into-view-if-needed@npm:^3.1.0":
   version: 3.1.0
   resolution: "scroll-into-view-if-needed@npm:3.1.0"
@@ -9989,7 +9992,6 @@ __metadata:
     citty: "npm:^0.1.6"
     effect: "npm:^3.17.7"
     eslint: "npm:^9.33.0"
-    example: "workspace:*"
     execa: "npm:^9.6.0"
     front-matter: "npm:^4.0.2"
     mlly: "npm:^1.7.4"
