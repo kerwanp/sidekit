@@ -9666,10 +9666,16 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "scripts@workspace:scripts"
   dependencies:
+    "@sidekit/config": "workspace:*"
+    "@sidekit/core": "workspace:*"
     "@swc/core": "npm:^1.13.3"
     "@types/node": "npm:^24.3.0"
+    confbox: "npm:^0.2.2"
+    prettier: "npm:^3.6.2"
     ts-node: "npm:^10.9.2"
+    tsx: "npm:^4.20.4"
     typescript: "npm:^5.9.2"
+    zod: "npm:^4.0.17"
   languageName: unknown
   linkType: soft
 

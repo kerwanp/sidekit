@@ -2,14 +2,64 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "$schema": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
     "agents": {
+      "description": "List of agents",
+      "default": [],
       "type": "array",
-      "items": { "type": "string", "enum": ["claude", "opencode"] }
+      "items": {
+        "type": "string",
+        "enum": [
+          "copilot",
+          "claude",
+          "codex",
+          "jules",
+          "cursor",
+          "windsurf",
+          "cline",
+          "amp",
+          "aider",
+          "firebase-studio",
+          "open-hands",
+          "gemini",
+          "junie",
+          "augment",
+          "kilo",
+          "opencode",
+          "goose"
+        ]
+      }
     },
-    "rules": { "type": "array", "items": { "type": "string" } },
-    "presets": { "type": "array", "items": { "type": "string" } }
+    "rules": { "default": [], "type": "array", "items": { "type": "string" } },
+    "docs": { "default": [], "type": "array", "items": { "type": "string" } },
+    "dependencies": {
+      "description": "List of kits to install",
+      "default": [],
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mcps": {
+      "default": {},
+      "type": "object",
+      "propertyNames": { "type": "string" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "enum": ["stdio"] },
+          "command": { "type": "string" },
+          "args": { "type": "array", "items": { "type": "string" } },
+          "env": {
+            "type": "object",
+            "propertyNames": { "type": "string" },
+            "additionalProperties": { "type": "string" }
+          }
+        },
+        "required": ["type", "command", "args", "env"],
+        "additionalProperties": false
+      }
+    }
   },
-  "required": ["agents", "rules", "presets"],
+  "required": ["agents", "rules", "docs", "dependencies", "mcps"],
   "additionalProperties": false
 }
