@@ -1,7 +1,7 @@
 import { LogoSvg } from "@/components/svgs/logo";
 import { GithubInfo } from "fumadocs-ui/components/github-info";
 import type { BaseLayoutProps, LinkItemType } from "fumadocs-ui/layouts/shared";
-import { AlbumIcon, Package } from "lucide-react";
+import { AlbumIcon, InfoIcon, Package } from "lucide-react";
 
 export const linkItems: LinkItemType[] = [
   {
@@ -14,6 +14,12 @@ export const linkItems: LinkItemType[] = [
     icon: <AlbumIcon />,
     text: "Blog",
     url: "/blog",
+    active: "nested-url",
+  },
+  {
+    icon: <InfoIcon />,
+    text: "About",
+    url: "/about",
     active: "nested-url",
   },
   {
